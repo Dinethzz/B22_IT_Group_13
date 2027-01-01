@@ -18,7 +18,7 @@ Then('the header is for the Client {string}', (name) => {
 });
 Then('these menu items open these pages', (table) => {
   table.raw().forEach(([label, path]) => {
-    cy.contains('#admin-nav a', label).click();
+    cy.contains('#admin-menu a', label).click();
     cy.location('pathname').should('eq', path);
   });
 });

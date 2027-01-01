@@ -15,6 +15,6 @@ Then('the dashboard shows these counts', (table) => {
   table.raw().forEach(([id, value]) => { cy.get(`[data-testid="${id}"]`).should('have.text', value); });
 });
 Then('only the menu item {string} is highlighted', (label) => {
-  cy.get('#admin-nav a.nav-link.active').should('have.length', 1).and('contain.text', label);
+  cy.get('#admin-menu a.nav-link.active').should('have.length', 1).and('contain.text', label);
 });
-When('I click {string} in the menu', (label) => { cy.contains('#admin-nav a', label).click(); });
+When('I click {string} in the menu', (label) => { cy.contains('#admin-menu a', label).click(); });
