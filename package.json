@@ -1,0 +1,23 @@
+{
+  "name": "qa-automation",
+  "private": true,
+  "scripts": {
+    "open": "cypress open",
+    "test": "cypress run",
+    "test:sales": "cypress run --spec \"cypress/e2e/sales/*.feature\""
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/support/step_definitions/**/*.js",
+    "html": {
+      "enabled": true,
+      "output": "reports/report.html"
+    }
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "cypress": "^16.7.0",
+    "esbuild": "^0.28.2",
+    "mysql2": "^3.27.0"
+  }
+}
