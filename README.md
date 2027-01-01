@@ -28,6 +28,12 @@
     npm test          # all modules, report in reports/report.html
     npm run open      # watch it run in the browser
 
+## GitHub Actions
+`.github/workflows/tests.yml` runs all 180 scenarios on every push to main (or from the Actions tab).
+- It needs the repository secret `APP_ZIP_URL`: a direct download link to the Task 3 zip.
+- The result is 172 passed and 8 failed (the bugs below), so the run is marked red.
+- The report and screenshots are in the `test-report` artifact of each run.
+
 ## Expected failures (bugs in the application, not in the test code)
 | Test case | Bug |
 |---|---|
