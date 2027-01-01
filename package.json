@@ -4,7 +4,12 @@
   "scripts": {
     "open": "cypress open",
     "test": "cypress run",
-    "test:sales": "cypress run --spec \"cypress/e2e/sales/*.feature\""
+    "test:sales": "cypress run --spec \"cypress/e2e/sales/*.feature\"",
+    "test:access": "cypress run --spec \"cypress/e2e/access/*.feature\"",
+    "test:categories": "cypress run --spec \"cypress/e2e/categories/*.feature\"",
+    "test:plants": "cypress run --spec \"cypress/e2e/plants/*.feature\"",
+    "test:users": "cypress run --spec \"cypress/e2e/users/*.feature\"",
+    "test:client": "cypress run --spec \"cypress/e2e/client/*.feature\""
   },
   "cypress-cucumber-preprocessor": {
     "stepDefinitions": "cypress/support/step_definitions/**/*.js",

@@ -1,20 +1,10 @@
-const { Given, When, Then } = require('@badeball/cypress-cucumber-preprocessor');
+const { When, Then } = require('@badeball/cypress-cucumber-preprocessor');
 
 const tid = (id) => cy.get(`[data-testid="${id}"]`);
-const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10); // UTC day
+const { sriLankaDay: day } = require('../dates');
 const names = (c) => [...c].map((tr) => tr.cells[0].innerText.trim());
 const rows = () => cy.get('#sales-body tr');
 const saleRow = (plant) => cy.contains('#sales-body tr', plant);
-
-Given('I am logged in to the Admin app', () => {
-  cy.visit('/admin/login');
-  cy.get('#username').type('admin');
-  cy.get('#password').type('Admin@123');
-  cy.get('#login-submit').click();
-  cy.location('pathname').should('eq', '/admin/dashboard');
-});
-
-When('I open {string}', (path) => cy.visit(path));
 
 When('I search sales for {string}', (text) => {
   cy.get('#search').clear().type(text);
@@ -36,7 +26,6 @@ When('I filter sales from today to today', () => filterDates(day(0), day(0)));
 When('I filter sales from tomorrow to tomorrow', () => filterDates(day(1), day(1)));
 When('I filter sales from {string} to {string}', filterDates);
 
-When('I click the {string} column header', (label) => cy.contains('th button.sort-link', label).click());
 When('I click Sell Plant', () => cy.get('#sell-plant').click());
 
 const choose = (plant) => cy.contains('#plantId option', plant).then((o) => cy.get('#plantId').select(o.val()));
@@ -85,10 +74,6 @@ Then('there is no sale of {string}', (plant) => {
 Then('the customer type filter shows {string}', (label) =>
   cy.get('#customerType option:selected').should('contain.text', label));
 Then('the table shows {string}', (text) => cy.get('#sales-body').should('contain.text', text));
-Then('the page shows {string}', (text) => cy.contains(text).should('be.visible'));
-Then('the {string} field shows {string}', (field, msg) => cy.get(`#${field}-error`).should('have.text', msg));
-Then('I am on {string}', (path) => cy.location('pathname').should('eq', path));
-
 Then('the plant dropdown has only in-stock plants sorted by name', () =>
   cy.get('#plantId option[value!=""]').should('have.length.greaterThan', 0).should((o) => {
     const labels = [...o].map((x) => x.innerText.trim());
