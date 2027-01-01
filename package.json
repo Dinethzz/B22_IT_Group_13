@@ -2,6 +2,7 @@
   "name": "qa-automation",
   "private": true,
   "scripts": {
+    "app": "cd resources && java -jar qa-training-app.jar",
     "open": "cypress open",
     "test": "cypress run",
     "test:sales": "cypress run --spec \"cypress/e2e/sales/*.feature\"",

@@ -19,7 +19,7 @@
 
 ## Before running
 - Java, MySQL 8.0 and Node.js installed
-- The application (Task 3 jar) running on http://localhost:8080
+- The application running on http://localhost:8080 (`npm run app` starts the Task 3 jar in `resources/`)
 - WARNING: every run empties the `qa_training_app` database and loads the test data again
 - DB settings are at the top of `cypress.config.js`
 
@@ -30,7 +30,7 @@
 
 ## GitHub Actions
 `.github/workflows/tests.yml` runs all 180 scenarios on every push to main (or from the Actions tab).
-- It needs the repository secret `APP_ZIP_URL`: a direct download link to the Task 3 zip.
+- It runs the application from `resources/`.
 - The result is 172 passed and 8 failed (the bugs below), so the run is marked red.
 - The report and screenshots are in the `test-report` artifact of each run.
 

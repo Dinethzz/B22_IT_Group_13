@@ -1,7 +1,7 @@
 # How to run the tests
 
 ## Install
-Git, Java 21, MySQL 8.0, Node.js 22, and the Task 3 zip (unzip it).
+Git, Java 21, MySQL 8.0, Node.js 22.
 
 ## 1. Create the database (only once)
 Run `mysql -u root -p`, then:
@@ -11,17 +11,17 @@ CREATE USER 'qa_user'@'%' IDENTIFIED BY 'Qa@12345';
 GRANT ALL PRIVILEGES ON qa_training_app.* TO 'qa_user'@'%';
 ```
 
-## 2. Start the application
-In the unzipped Task 3 folder (keep this terminal open):
-```
-java -jar qa-training-app.jar
-```
-
-## 3. Run the tests
-In a new terminal:
+## 2. Get the code and start the application
+The application is in the `resources` folder. Keep this terminal open.
 ```
 git clone https://github.com/Dinethzz/B22_IT_Group_13
 cd B22_IT_Group_13
+npm run app
+```
+
+## 3. Run the tests
+In a new terminal, in the `B22_IT_Group_13` folder:
+```
 npm install
 npm test
 ```

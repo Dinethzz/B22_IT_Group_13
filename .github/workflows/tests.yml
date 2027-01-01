@@ -35,24 +35,15 @@ jobs:
           node-version: '22'
           cache: npm
 
-      # The application is not kept in this public repository. It is downloaded from a private link.
-      - name: Download the application
-        env:
-          APP_ZIP_URL: ${{ secrets.APP_ZIP_URL }}
-        run: |
-          test -n "$APP_ZIP_URL" || { echo "Add the APP_ZIP_URL repository secret first"; exit 1; }
-          curl -fsSL "$APP_ZIP_URL" -o "$RUNNER_TEMP/app.zip"
-          unzip -j -q "$RUNNER_TEMP/app.zip" '*qa-training-app.jar' '*application.yml' -d "$RUNNER_TEMP/app"
-
       - name: Start the application
         run: |
-          cd "$RUNNER_TEMP/app"
-          nohup java -jar qa-training-app.jar > app.log 2>&1 &
+          cd resources
+          nohup java -jar qa-training-app.jar > "$RUNNER_TEMP/app.log" 2>&1 &
           for i in $(seq 60); do
             curl -fs http://localhost:8080/api/health > /dev/null && exit 0
             sleep 2
           done
-          cat app.log
+          cat "$RUNNER_TEMP/app.log"
           exit 1
 
       - run: npm ci
