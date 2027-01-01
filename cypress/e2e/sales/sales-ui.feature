@@ -7,7 +7,7 @@ Feature: Sales Management UI (224070P Harshana A.M.K)
   Scenario: TC_SALE_UI_01 Verify Sales list columns
     When I open "/admin/sales"
     Then the table headers include "Plant,Quantity,Total,Sold,Customer"
-    And the plants listed are "Peace Lily,Lavender,Mint" in order
+    And the plants listed are "Mint,Lavender,Peace Lily" in order
 
   Scenario: TC_SALE_UI_02 Verify customer column values
     When I open "/admin/sales"

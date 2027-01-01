@@ -26,7 +26,7 @@ When('I filter sales from today to today', () => filterDates(day(0), day(0)));
 When('I filter sales from tomorrow to tomorrow', () => filterDates(day(1), day(1)));
 When('I filter sales from {string} to {string}', filterDates);
 
-When('I click Sell Plant', () => cy.get('#sell-plant').click());
+When('I click Sell Plant', () => tid('sell-plant').click());
 
 const choose = (plant) => cy.contains('#plantId option', plant).then((o) => cy.get('#plantId').select(o.val()));
 
@@ -46,6 +46,7 @@ When('I fill a sale of {int} {string} and click Cancel', (qty, plant) => {
 });
 When('I delete the sale of {string} and confirm', (plant) => {
   saleRow(plant).contains('button', 'Delete').click();
+  cy.get('#confirm-dialog').should('have.focus');
   tid('confirm-ok').click();
 });
 

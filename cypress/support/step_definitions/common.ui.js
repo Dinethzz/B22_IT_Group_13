@@ -50,8 +50,14 @@ When('I choose {string} in the {string} list', (text, id) => {
 When('I click {string} on the row of {string}', (action, name) => {
   cy.contains('tbody tr', name).contains('button', action).click();
 });
-When('I click OK in the confirmation prompt', () => { tid('confirm-ok').should('be.visible').click(); });
-When('I click Cancel in the confirmation prompt', () => { tid('confirm-cancel').should('be.visible').click(); });
+When('I click OK in the confirmation prompt', () => {
+  cy.get('#confirm-dialog').should('have.focus'); // wait for the fade-in to finish
+  tid('confirm-ok').click();
+});
+When('I click Cancel in the confirmation prompt', () => {
+  cy.get('#confirm-dialog').should('have.focus'); // wait for the fade-in to finish
+  tid('confirm-cancel').click();
+});
 
 Then('I am on {string}', (path) => { cy.location('pathname').should('eq', path); });
 Then('the page shows {string}', (text) => { cy.contains(text).should('be.visible'); });
